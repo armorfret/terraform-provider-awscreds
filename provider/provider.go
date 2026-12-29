@@ -1,3 +1,4 @@
+// Package provider defines the Terraform provider
 package provider
 
 import (
@@ -29,7 +30,9 @@ func New() func() *schema.Provider {
 	}
 }
 
-func configureIamClient(_ context.Context, d *schema.ResourceData) (interface{}, diag.Diagnostics) {
+//revive:disable-next-line:line-length-limit
+func configureIamClient(_ context.Context, d *schema.ResourceData) (any, diag.Diagnostics) {
+	//revive:disable-next-line:unchecked-type-assertion
 	region := d.Get("region").(string)
 	sess, err := session.NewSession(&aws.Config{
 		Region: &region,

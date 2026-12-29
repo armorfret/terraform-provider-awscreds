@@ -32,9 +32,11 @@ func resourceIamAccessKey() *schema.Resource {
 }
 
 //revive:disable:line-length-limit
-func resourceIamAccessKeyCreate(_ context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
+func resourceIamAccessKeyCreate(_ context.Context, d *schema.ResourceData, meta any) diag.Diagnostics {
+	//revive:disable-next-line:unchecked-type-assertion
 	client := meta.(*iam.IAM)
 
+	//revive:disable-next-line:unchecked-type-assertion
 	user := d.Get("user").(string)
 	input := &iam.CreateAccessKeyInput{
 		UserName: &user,
@@ -57,7 +59,9 @@ func resourceIamAccessKeyCreate(_ context.Context, d *schema.ResourceData, meta 
 	}
 	contents := strings.Join(contentsArray, "\n")
 
+	//revive:disable-next-line:unchecked-type-assertion
 	file := d.Get("file").(string)
+	//revive:disable-next-line:add-constant
 	err = ioutil.WriteFile(file, []byte(contents), 0600)
 	if err != nil {
 		return diag.Errorf("failed to write secret file")
@@ -65,9 +69,11 @@ func resourceIamAccessKeyCreate(_ context.Context, d *schema.ResourceData, meta 
 	return nil
 }
 
-func resourceIamAccessKeyRead(_ context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
+func resourceIamAccessKeyRead(_ context.Context, d *schema.ResourceData, meta any) diag.Diagnostics {
+	//revive:disable-next-line:unchecked-type-assertion
 	client := meta.(*iam.IAM)
 
+	//revive:disable-next-line:unchecked-type-assertion
 	user := d.Get("user").(string)
 	input := &iam.ListAccessKeysInput{
 		UserName: &user,
@@ -88,9 +94,12 @@ func resourceIamAccessKeyRead(_ context.Context, d *schema.ResourceData, meta in
 	return nil
 }
 
-func resourceIamAccessKeyDelete(_ context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
+func resourceIamAccessKeyDelete(_ context.Context, d *schema.ResourceData, meta any) diag.Diagnostics {
+	//revive:disable-next-line:unchecked-type-assertion
 	client := meta.(*iam.IAM)
 
+	//revive:disable-next-line:unchecked-type-assertion
+	//revive:disable-next-line:add-constant
 	user := d.Get("user").(string)
 	access := d.Id()
 	input := &iam.DeleteAccessKeyInput{

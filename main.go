@@ -1,3 +1,4 @@
+// terraform-provider-awscreds handles securely generating AWS keypairs
 package main
 
 import (
